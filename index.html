@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<title>LUMA — Your camera. Your creativity.</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#12141a;--panel2:#1a1d25;--line:#292d37;--muted:#969daa;--white:#f4f5f7;--accent:#d9e4ff;--gold:#d6bd8a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252a37 0%,var(--bg) 55%);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1120px;margin:auto;padding:20px 18px 104px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}.brand{font-size:22px;font-weight:750;letter-spacing:.25em}.tag{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:#cbd1dc;font-size:12px}
+.tabs{display:flex;gap:8px;background:#111319;padding:6px;border:1px solid var(--line);border-radius:16px;margin-bottom:18px}.tab{flex:1;border:0;background:transparent;border-radius:11px;padding:11px 8px;color:var(--muted)}.tab.active{background:#272c37;color:white}
+.panel{background:linear-gradient(160deg,#171a22,#101218);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 55px #0005}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.heading h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}
+.camera-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,.8fr);gap:16px}.viewbox{position:relative;background:#050609;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:660px;display:grid;place-items:center}.viewbox video,.viewbox img{width:100%;height:100%;object-fit:cover}.viewbox video{transform:scaleX(1)}.viewbox .placeholder{padding:28px;text-align:center;color:#aab0bd}.viewbox .placeholder strong{display:block;color:#fff;font-size:17px;margin-bottom:8px}.viewbox .gridlines{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.1%,#ffffff25 33.3%,transparent 33.6%,transparent 66.4%,#ffffff25 66.7%,transparent 67%),linear-gradient(0deg,transparent 33.1%,#ffffff25 33.3%,transparent 33.6%,transparent 66.4%,#ffffff25 66.7%,transparent 67%);opacity:.65}.viewbox .livebadge{position:absolute;top:12px;left:12px;background:#0009;border:1px solid #ffffff25;border-radius:99px;padding:5px 9px;font-size:11px}.cam-controls{display:flex;flex-direction:column;gap:13px}.controlrow{display:flex;gap:8px;flex-wrap:wrap}.btn{background:#222630;border:1px solid #343a47;border-radius:12px;padding:10px 13px}.btn.primary{background:#f2f3f6;color:#111319;border-color:#f2f3f6;font-weight:700}.btn.ghost{background:transparent}.btn:disabled{opacity:.4;cursor:not-allowed}.shutterrow{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px}.shutter{width:68px;height:68px;border-radius:50%;border:5px solid #f5f5f5;background:#dfe3eb;box-shadow:0 0 0 4px #ffffff35}.field{display:grid;gap:7px;margin:13px 0}.field label{display:flex;justify-content:space-between;color:#c6cbd5;font-size:13px}.field input[type=range]{width:100%;accent-color:#dce5ff}.field input[type=file]{max-width:100%;font-size:12px;color:var(--muted)}.sectiontitle{font-size:13px;color:#e4e7ed;font-weight:650;margin:8px 0}.tip{background:#202532;border:1px solid #343d50;border-radius:14px;padding:13px;color:#dce4f6;font-size:13px}.preview{width:100%;max-height:580px;object-fit:contain;border-radius:14px;background:#07080b}.edit-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:16px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}.photo{background:#0c0e13;border:1px solid var(--line);border-radius:14px;overflow:hidden}.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.photo .meta{padding:8px;font-size:12px;color:var(--muted)}.empty{padding:45px 20px;text-align:center;color:var(--muted);border:1px dashed #3a3f4c;border-radius:16px}.hidden{display:none!important}.bottomnote{color:#737b89;font-size:11px;text-align:center;margin:20px 0 0}.nav{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0b0d12ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:none}.navinner{max-width:520px;margin:auto;display:flex;gap:8px}.nav button{flex:1;background:transparent;border:0;padding:9px 4px;color:var(--muted);border-radius:12px}.nav button.active{background:#252a35;color:white}
+@media(max-width:760px){.app{padding:16px 12px 105px}.camera-layout,.edit-layout{grid-template-columns:1fr}.viewbox{aspect-ratio:4/5;max-height:58vh}.cam-controls{display:grid;grid-template-columns:1fr}.desktop-tabs{display:none}.nav{display:block}.panel{padding:13px}.heading h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div><div class="brand">LUMA</div><div class="tag">Your camera. Your creativity.</div></div><div class="pill">WEB PREVIEW · v0.1</div></header>
+  <nav class="tabs desktop-tabs" aria-label="Main navigation">
+    <button class="tab active" data-tab="camera">◉ Camera</button><button class="tab" data-tab="edit">✦ Edit</button><button class="tab" data-tab="library">▦ Library</button>
+  </nav>
+
+  <main>
+    <section id="camera" class="screen">
+      <div class="heading"><div><h1>Camera</h1><div class="sub">A first look at the LUMA camera experience.</div></div><button class="btn ghost" id="modeBtn">Simple · ▾</button></div>
+      <div class="camera-layout">
+        <div class="viewbox" id="viewbox">
+          <div class="placeholder" id="cameraPlaceholder"><strong>Your viewfinder</strong>Start the camera to see a live preview. Camera access requires HTTPS and your permission.</div>
+          <video id="video" autoplay playsinline muted class="hidden"></video>
+          <img id="capturedPreview" class="hidden" alt="Latest captured photo">
+          <div class="gridlines"></div><div class="livebadge" id="liveBadge">LUMA VIEWFINDER</div>
+        </div>
+        <aside class="panel cam-controls">
+          <div><div class="sectiontitle">Camera controls</div><div class="controlrow"><button class="btn primary" id="startCamera">Start camera</button><button class="btn" id="switchCamera">Flip</button></div></div>
+          <div class="controlrow"><button class="btn" id="gridBtn">Grid: On</button><button class="btn" id="timerBtn">Timer: Off</button><button class="btn" id="flashBtn">Flash: Off</button></div>
+          <div class="field"><label>Zoom <span id="zoomValue">1×</span></label><input id="zoom" type="range" min="1" max="3" step=".1" value="1"></div>
+          <div id="proControls" class="hidden"><div class="sectiontitle">Pro controls · prototype</div><div class="field"><label>Exposure compensation <span id="exposureValue">0</span></label><input id="exposure" type="range" min="-2" max="2" step=".1" value="0"></div><div class="tip">Manual ISO, shutter speed and RAW capture depend on browser and device camera support. They are planned for the native iPhone app.</div></div>
+          <div class="shutterrow"><button class="btn ghost" id="uploadShortcut">＋ Upload</button><button class="shutter" id="capture" aria-label="Take photo"></button><button class="btn ghost" id="aiButton">✧ AI</button></div>
+          <div id="aiTip" class="tip hidden"><strong>Photography assistant</strong><br>Try placing your main subject near one of the grid intersections. Check that the horizon is level, and tap your subject to focus in the native camera app.</div>
+          <div class="sub">Camera preview and capture run in your browser. Your photos stay in this browser session unless you save them.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="edit" class="screen hidden">
+      <div class="heading"><div><h1>Edit photo</h1><div class="sub">Make adjustments and compare your result.</div></div><button class="btn" id="resetEdit">Reset</button></div>
+      <div class="panel">
+        <div class="edit-layout">
+          <div><div id="editEmpty" class="empty">Choose a photo to begin editing.<br><br><button class="btn primary" id="choosePhoto">Choose photo</button></div><img id="editImage" class="preview hidden" alt="Photo being edited"></div>
+          <div>
+            <div class="field"><label>Upload photo</label><input type="file" id="fileInput" accept="image/*"></div>
+            <div class="sectiontitle">Light & colour</div>
+            <div id="sliders"></div>
+            <div class="sectiontitle">Presets</div>
+            <div class="controlrow"><button class="btn preset" data-preset="natural">Natural</button><button class="btn preset" data-preset="cinematic">Cinematic</button><button class="btn preset" data-preset="creative">Creative</button><button class="btn preset" data-preset="mono">B&W</button></div>
+            <div class="controlrow" style="margin-top:16px"><button class="btn primary" id="saveEdited">Save to Library</button><button class="btn" id="downloadEdited">Download</button></div>
+            <div class="sub" style="margin-top:10px">This prototype applies browser image filters. It does not yet include full RAW processing, selective masks or non-destructive editing.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="screen hidden">
+      <div class="heading"><div><h1>Library</h1><div class="sub">Photos captured or saved during this session.</div></div><button class="btn" id="libraryUpload">＋ Add photo</button></div>
+      <div id="gallery" class="gallery"><div class="empty" style="grid-column:1/-1">Your LUMA library is empty. Take a photo or upload one to get started.</div></div>
+    </section>
+  </main>
+  <p class="bottomnote">LUMA web prototype · Photos are processed locally in this browser. This is an experimental preview, not the finished native iOS app.</p>
+</div>
+<nav class="nav"><div class="navinner"><button class="active" data-tab="camera">◉<br>Camera</button><button data-tab="edit">✦<br>Edit</button><button data-tab="library">▦<br>Library</button></div></nav>
+<input type="file" id="hiddenUpload" accept="image/*" class="hidden">
+<script>
+const $=id=>document.getElementById(id);
+let stream=null,facing='environment',currentPhoto=null,originalURL=null,photos=[],gridOn=true,timerOn=false,flashOn=false,pro=false,zoom=1;
+const sliders=[['Exposure',-100,100,0],['Brightness',-60,60,0],['Contrast',-60,60,0],['Highlights',-60,60,0],['Shadows',-60,60,0],['Saturation',0,200,100],['Warmth',-40,40,0],['Vignette',0,100,0]];
+const values={};
+function buildSliders(){ $('sliders').innerHTML='';sliders.forEach(([name,min,max,val])=>{values[name]=val;let key=name.toLowerCase();let wrap=document.createElement('div');wrap.className='field';wrap.innerHTML=`<label>${name}<span id="v-${key}">${val}</span></label><input type="range" min="${min}" max="${max}" value="${val}" id="s-${key}">`;wrap.querySelector('input').addEventListener('input',e=>{values[name]=+e.target.value;$('v-'+key).textContent=e.target.value;applyFilters()});$('sliders').append(wrap)})}
+function applyFilters(){if(!$('editImage').src)return;let b=100+values.Brightness+values.Exposure, c=100+values.Contrast, s=values.Saturation;let warm=values.Warmth;let sep=warm>0?Math.min(0.22,warm/220):0;let gray=warm<0?Math.min(.22,-warm/220):0;$('editImage').style.filter=`brightness(${Math.max(10,b)}%) contrast(${Math.max(10,c)}%) saturate(${s}%) sepia(${sep}) grayscale(${gray})`; $('editImage').style.boxShadow=values.Vignette?`inset 0 0 ${values.Vignette}px #000`:''}
+function reset(){sliders.forEach(([n,, ,v])=>{values[n]=v;let k=n.toLowerCase();$('s-'+k).value=v;$('v-'+k).textContent=v});applyFilters()}
+function setPhoto(url){currentPhoto=url;$('editImage').src=url;$('editImage').classList.remove('hidden');$('editEmpty').classList.add('hidden');reset()}
+function showTab(tab){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==tab));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+async function startCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera access is unavailable. Open this page on HTTPS in a supported browser.');if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});$('video').srcObject=stream;$('video').classList.remove('hidden');$('capturedPreview').classList.add('hidden');$('cameraPlaceholder').classList.add('hidden');$('liveBadge').textContent='● LIVE';$('startCamera').textContent='Camera on';}catch(e){$('cameraPlaceholder').classList.remove('hidden');$('cameraPlaceholder').innerHTML='<strong>Could not start camera</strong>'+e.message+'<br><br>Check browser permission and make sure the page uses HTTPS.'}}
+function capture(){if(!stream){alert('Start the camera first, or upload a photo in Edit.');return}const doCapture=()=>{let v=$('video'),canvas=document.createElement('canvas');canvas.width=v.videoWidth;canvas.height=v.videoHeight;let ctx=canvas.getContext('2d');if(facing==='user'){ctx.translate(canvas.width,0);ctx.scale(-1,1)}ctx.drawImage(v,0,0);let url=canvas.toDataURL('image/jpeg',.92);addPhoto(url);$('capturedPreview').src=url;$('capturedPreview').classList.remove('hidden');$('video').classList.add('hidden');setPhoto(url);showTab('edit')};if(timerOn){$('capture').disabled=true;setTimeout(()=>{$('capture').disabled=false;doCapture()},3000)}else doCapture()}
+function addPhoto(url){photos.unshift({url,date:new Date().toLocaleString()});renderGallery()}
+function renderGallery(){let g=$('gallery');if(!photos.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">Your LUMA library is empty. Take a photo or upload one to get started.</div>';return}g.innerHTML='';photos.forEach((p,i)=>{let el=document.createElement('button');el.className='photo';el.innerHTML=`<img src="${p.url}" alt="Saved photo"><div class="meta">Photo ${photos.length-i} · ${p.date}</div>`;el.addEventListener('click',()=>{setPhoto(p.url);showTab('edit')});g.append(el)})}
+function upload(file){if(!file)return;let reader=new FileReader();reader.onload=()=>{addPhoto(reader.result);setPhoto(reader.result);showTab('edit')};reader.readAsDataURL(file)}
+$('startCamera').onclick=startCamera;$('capture').onclick=capture;$('switchCamera').onclick=()=>{facing=facing==='environment'?'user':'environment';startCamera()};$('gridBtn').onclick=()=>{gridOn=!gridOn;document.querySelector('.gridlines').style.display=gridOn?'block':'none';$('gridBtn').textContent='Grid: '+(gridOn?'On':'Off')};$('timerBtn').onclick=()=>{timerOn=!timerOn;$('timerBtn').textContent='Timer: '+(timerOn?'3s':'Off')};$('flashBtn').onclick=()=>{flashOn=!flashOn;$('flashBtn').textContent='Flash: '+(flashOn?'On*':'Off');if(flashOn)alert('Flash/torch support varies by browser and device. Use your native camera for reliable flash controls.')};$('zoom').oninput=e=>{zoom=+e.target.value;$('zoomValue').textContent=zoom.toFixed(1)+'×';$('video').style.transform=`scaleX(${facing==='user'?-1:1}) scale(${zoom})`};$('exposure').oninput=e=>$('exposureValue').textContent=e.target.value;$('modeBtn').onclick=()=>{pro=!pro;$('proControls').classList.toggle('hidden',!pro);$('modeBtn').textContent=pro?'Pro · ▴':'Simple · ▾'};$('aiButton').onclick=()=>$('aiTip').classList.toggle('hidden');
+$('fileInput').onchange=e=>upload(e.target.files[0]);$('choosePhoto').onclick=()=>$('fileInput').click();$('uploadShortcut').onclick=()=>$('hiddenUpload').click();$('libraryUpload').onclick=()=>$('hiddenUpload').click();$('hiddenUpload').onchange=e=>upload(e.target.files[0]);$('resetEdit').onclick=reset;
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{reset();let p=b.dataset.preset;if(p==='natural'){values.Contrast=8;values.Saturation=108;values.Brightness=4}if(p==='cinematic'){values.Contrast=25;values.Saturation=86;values.Warmth=-8;values.Vignette=22}if(p==='creative'){values.Contrast=18;values.Saturation=145;values.Warmth=12}if(p==='mono'){values.Saturation=0;values.Contrast=18}sliders.forEach(([n])=>{let k=n.toLowerCase();$('s-'+k).value=values[n];$('v-'+k).textContent=values[n]});applyFilters()});
+function exportEdited(){if(!currentPhoto)return null;let img=new Image();img.src=currentPhoto;return new Promise(resolve=>img.onload=()=>{let c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;let x=c.getContext('2d');let b=100+values.Brightness+values.Exposure,co=100+values.Contrast,s=values.Saturation;x.filter=`brightness(${Math.max(10,b)}%) contrast(${Math.max(10,co)}%) saturate(${s}%)`;x.drawImage(img,0,0);resolve(c.toDataURL('image/jpeg',.94))})}
+$('saveEdited').onclick=async()=>{if(!currentPhoto){alert('Choose a photo first.');return}let out=await exportEdited();addPhoto(out);alert('Edited copy added to your LUMA Library.')};$('downloadEdited').onclick=async()=>{if(!currentPhoto){alert('Choose a photo first.');return}let out=await exportEdited(),a=document.createElement('a');a.href=out;a.download='luma-edited.jpg';a.click()};
+buildSliders();
+</script>
+</body>
+</html>
